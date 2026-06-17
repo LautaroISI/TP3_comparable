@@ -36,8 +36,8 @@ public class EstudianteService {
             String sortBy,
             String order) {
 
-        String criterioNormalizado = normalizar(sortBy);
-        String ordenNormalizado = normalizar(order);
+        String criterioNormalizado = sortBy == null ? "" : sortBy.trim();
+        String ordenNormalizado = normalizarOrden(order);
 
         Comparator<Estudiante> comparator = estrategias.get(criterioNormalizado);
 
@@ -70,7 +70,7 @@ public class EstudianteService {
         return List.copyOf(estrategias.keySet());
     }
 
-    private String normalizar(String valor) {
+    private String normalizarOrden(String valor) {
         return valor == null ? "" : valor.trim().toLowerCase(Locale.ROOT);
     }
 }
