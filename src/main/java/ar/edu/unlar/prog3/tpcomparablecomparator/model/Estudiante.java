@@ -1,6 +1,8 @@
 package ar.edu.unlar.prog3.tpcomparablecomparator.model;
 
-public class Estudiante {
+import java.util.Objects;
+
+public class Estudiante implements Comparable<Estudiante> {
 
     private String legajo;
     private String nombre;
@@ -18,6 +20,21 @@ public class Estudiante {
         this.promedio = promedio;
         this.edad = edad;
         this.cantidadMateriasAprobadas = cantidadMateriasAprobadas;
+    }
+
+    @Override
+    public int compareTo(Estudiante otro) {
+        Objects.requireNonNull(otro, "El estudiante a comparar no puede ser null");
+
+        // Orden natural: promedio de mayor a menor.
+        int resultadoPromedio = Double.compare(otro.promedio, this.promedio);
+
+        // El legajo se usa únicamente para que los empates sean deterministas.
+        if (resultadoPromedio == 0) {
+            return this.legajo.compareTo(otro.legajo);
+        }
+
+        return resultadoPromedio;
     }
 
     public String getLegajo() {
